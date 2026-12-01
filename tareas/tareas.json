@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "id": 1,
+        "texto": "Comprar pan",
+        "hecha": true,
+        "tipo": "normal"
+    },
+    {
+        "id": 2,
+        "texto": "Pagar la luz",
+        "hecha": false,
+        "tipo": "urgente"
+    }
+]
