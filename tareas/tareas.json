@@ -10,5 +10,11 @@
         "texto": "Pagar la luz",
         "hecha": false,
         "tipo": "urgente"
+    },
+    {
+        "id": 3,
+        "texto": "Echar gasolina",
+        "hecha": false,
+        "tipo": "normal"
     }
 ]

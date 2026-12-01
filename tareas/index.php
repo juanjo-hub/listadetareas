@@ -6,6 +6,35 @@ require_once __DIR__ . '/src/AlmacenJson.php';
 
 $almacen = new AlmacenJson(__DIR__ . '/tareas.json');
 $tareas = $almacen->cargar();
+$mensaje = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $accion = $_POST['accion'] ?? '';
+
+    if ($accion === 'nueva') {
+        $texto = trim($_POST['texto'] ?? '');
+
+        if ($texto === '') {
+            $mensaje = 'Escribe el texto de la tarea.';
+        } else {
+            $maxId = 0;
+            foreach ($tareas as $tarea) {
+                if ($tarea->getId() > $maxId) {
+                    $maxId = $tarea->getId();
+                }
+            }
+            $nuevoId = $maxId + 1;
+
+            if (isset($_POST['urgente'])) {
+                $tareas[] = new TareaUrgente($nuevoId, $texto);
+            } else {
+                $tareas[] = new Tarea($nuevoId, $texto);
+            }
+
+            $almacen->guardar($tareas);
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -15,6 +44,19 @@ $tareas = $almacen->cargar();
 </head>
 <body>
     <h1>Lista de tareas</h1>
+
+    <?php if ($mensaje !== ''): ?>
+        <p><?= htmlspecialchars($mensaje) ?></p>
+    <?php endif; ?>
+
+    <form method="post">
+        <input type="hidden" name="accion" value="nueva">
+        <input type="text" name="texto" placeholder="Nueva tarea">
+        <label>
+            <input type="checkbox" name="urgente"> Urgente
+        </label>
+        <button type="submit">Añadir</button>
+    </form>
 
     <ul>
         <?php foreach ($tareas as $tarea): ?>
