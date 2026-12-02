@@ -33,6 +33,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $almacen->guardar($tareas);
         }
+    } elseif ($accion === 'completar') {
+        $id = (int) ($_POST['id'] ?? 0);
+
+        foreach ($tareas as $tarea) {
+            if ($tarea->getId() === $id) {
+                $tarea->marcarHecha();
+            }
+        }
+
+        $almacen->guardar($tareas);
+    } elseif ($accion === 'borrar') {
+        $id = (int) ($_POST['id'] ?? 0);
+
+        $restantes = [];
+        foreach ($tareas as $tarea) {
+            if ($tarea->getId() !== $id) {
+                $restantes[] = $tarea;
+            }
+        }
+        $tareas = $restantes;
+
+        $almacen->guardar($tareas);
     }
 }
 ?>
@@ -41,6 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Lista de tareas</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <h1>Lista de tareas</h1>
@@ -60,7 +83,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <ul>
         <?php foreach ($tareas as $tarea): ?>
-            <li><?= htmlspecialchars($tarea->getEtiqueta()) ?></li>
+            <?php
+            $clases = '';
+            if ($tarea->estaHecha()) {
+                $clases .= ' hecha';
+            }
+            if ($tarea->getTipo() === 'urgente') {
+                $clases .= ' urgente';
+            }
+            ?>
+            <li class="<?= trim($clases) ?>">
+                <span class="etiqueta"><?= htmlspecialchars($tarea->getEtiqueta()) ?></span>
+
+                <?php if (!$tarea->estaHecha()): ?>
+                    <form method="post">
+                        <input type="hidden" name="accion" value="completar">
+                        <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+                        <button type="submit">Hecha</button>
+                    </form>
+                <?php endif; ?>
+
+                <form method="post">
+                    <input type="hidden" name="accion" value="borrar">
+                    <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+                    <button type="submit">Borrar</button>
+                </form>
+            </li>
         <?php endforeach; ?>
     </ul>
 </body>

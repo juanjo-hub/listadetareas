@@ -1,20 +1,14 @@
 [
     {
         "id": 1,
-        "texto": "Comprar pan",
+        "texto": "Estudiar POO",
         "hecha": true,
         "tipo": "normal"
     },
     {
         "id": 2,
-        "texto": "Pagar la luz",
+        "texto": "Entregar tarea",
         "hecha": false,
         "tipo": "urgente"
-    },
-    {
-        "id": 3,
-        "texto": "Echar gasolina",
-        "hecha": false,
-        "tipo": "normal"
     }
 ]
