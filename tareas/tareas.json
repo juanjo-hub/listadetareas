@@ -1,14 +1,1 @@
-[
-    {
-        "id": 1,
-        "texto": "Estudiar POO",
-        "hecha": true,
-        "tipo": "normal"
-    },
-    {
-        "id": 2,
-        "texto": "Entregar tarea",
-        "hecha": false,
-        "tipo": "urgente"
-    }
-]
+[]
