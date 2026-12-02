@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/src/Tarea.php';
 require_once __DIR__ . '/src/TareaUrgente.php';
+require_once __DIR__ . '/src/TareaConFecha.php';
 require_once __DIR__ . '/src/Almacen.php';
 require_once __DIR__ . '/src/AlmacenJson.php';
 
@@ -25,8 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $nuevoId = $maxId + 1;
 
+            $fecha = trim($_POST['fecha'] ?? '');
+
             if (isset($_POST['urgente'])) {
                 $tareas[] = new TareaUrgente($nuevoId, $texto);
+            } elseif ($fecha !== '') {
+                $tareas[] = new TareaConFecha($nuevoId, $texto, $fecha);
             } else {
                 $tareas[] = new Tarea($nuevoId, $texto);
             }
@@ -101,6 +106,7 @@ foreach ($tareas as $tarea) {
     <form method="post">
         <input type="hidden" name="accion" value="nueva">
         <input type="text" name="texto" placeholder="Nueva tarea">
+        <input type="date" name="fecha">
         <label>
             <input type="checkbox" name="urgente"> Urgente
         </label>
