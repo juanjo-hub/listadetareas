@@ -57,6 +57,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $almacen->guardar($tareas);
     }
 }
+
+$pendientes = 0;
+$hechas = 0;
+foreach ($tareas as $tarea) {
+    if ($tarea->estaHecha()) {
+        $hechas++;
+    } else {
+        $pendientes++;
+    }
+}
+
+$filtro = $_GET['filtro'] ?? 'todas';
+if ($filtro !== 'pendientes' && $filtro !== 'hechas') {
+    $filtro = 'todas';
+}
+
+$visibles = [];
+foreach ($tareas as $tarea) {
+    if ($filtro === 'pendientes' && $tarea->estaHecha()) {
+        continue;
+    }
+    if ($filtro === 'hechas' && !$tarea->estaHecha()) {
+        continue;
+    }
+    $visibles[] = $tarea;
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -81,8 +107,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Añadir</button>
     </form>
 
+    <div class="filtros">
+        <a href="?filtro=todas" class="<?= $filtro === 'todas' ? 'activo' : '' ?>">Todas (<?= count($tareas) ?>)</a>
+        <a href="?filtro=pendientes" class="<?= $filtro === 'pendientes' ? 'activo' : '' ?>">Pendientes (<?= $pendientes ?>)</a>
+        <a href="?filtro=hechas" class="<?= $filtro === 'hechas' ? 'activo' : '' ?>">Hechas (<?= $hechas ?>)</a>
+    </div>
+
     <ul>
-        <?php foreach ($tareas as $tarea): ?>
+        <?php foreach ($visibles as $tarea): ?>
             <?php
             $clases = '';
             if ($tarea->estaHecha()) {
@@ -99,14 +131,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <form method="post">
                         <input type="hidden" name="accion" value="completar">
                         <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
-                        <button type="submit">Hecha</button>
+                        <button type="submit" class="boton-hecha">Hecha</button>
                     </form>
                 <?php endif; ?>
 
                 <form method="post">
                     <input type="hidden" name="accion" value="borrar">
                     <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
-                    <button type="submit">Borrar</button>
+                    <button type="submit" class="boton-borrar">Borrar</button>
                 </form>
             </li>
         <?php endforeach; ?>

@@ -26,6 +26,54 @@ button {
     cursor: pointer;
 }
 
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.filtros a {
+    padding: 6px 14px;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+.filtros a:hover {
+    background: #e8e8e8;
+}
+
+.filtros a.activo {
+    background: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+.boton-hecha,
+.boton-borrar {
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.boton-hecha {
+    background: #2e8b57;
+}
+
+.boton-hecha:hover {
+    background: #236b43;
+}
+
+.boton-borrar {
+    background: #c62828;
+}
+
+.boton-borrar:hover {
+    background: #9b1f1f;
+}
+
 ul {
     list-style: none;
     padding: 0;
